@@ -1,0 +1,107 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-white font-sans text-navy-950 antialiased;
+    font-size: 1.0625rem;
+    line-height: 1.65;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  :focus-visible {
+    outline: 3px solid theme('colors.navy.600');
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  .on-dark :focus-visible {
+    outline-color: theme('colors.sun.400');
+  }
+
+  ::selection {
+    background: theme('colors.sun.300');
+    color: theme('colors.navy.950');
+  }
+
+  details > summary {
+    list-style: none;
+  }
+
+  details > summary::-webkit-details-marker {
+    display: none;
+  }
+
+  textarea,
+  input,
+  select {
+    font: inherit;
+  }
+}
+
+@layer components {
+  /* Garis buku tulis pada latar gelap */
+  .ruled-dark {
+    background-image: repeating-linear-gradient(
+      to bottom,
+      transparent 0,
+      transparent 39px,
+      rgba(255, 255, 255, 0.055) 39px,
+      rgba(255, 255, 255, 0.055) 40px
+    );
+  }
+
+  /* Kertas bergaris, tinggi baris 32px */
+  .ruled-paper {
+    background-color: #fff;
+    background-image: repeating-linear-gradient(
+      to bottom,
+      transparent 0,
+      transparent 31px,
+      rgba(80, 109, 173, 0.22) 31px,
+      rgba(80, 109, 173, 0.22) 32px
+    );
+  }
+
+  /* Stabilo kuning untuk bagian yang dikomentari */
+  .hl-komentar {
+    background: linear-gradient(
+      transparent 38%,
+      rgba(255, 197, 49, 0.6) 38%,
+      rgba(255, 197, 49, 0.6) 92%,
+      transparent 92%
+    );
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
